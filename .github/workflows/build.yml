@@ -20,7 +20,6 @@ jobs:
           chmod +x project/gradlew
           touch project/.env.example
 
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -37,7 +36,7 @@ jobs:
           fi
 
       - name: Disable Test Mode for Live Ads
-       run: |
+        run: |
           grep -rlE "testMode\s*=\s*true" project/ | xargs -r sed -i 's/testMode\s*=\s*true/testMode = false/g'
           grep -rlE "TEST_MODE\s*:\s*Boolean\s*=\s*true" project/ | xargs -r sed -i 's/TEST_MODE\s*:\s*Boolean\s*=\s*true/TEST_MODE: Boolean = false/g'
 
