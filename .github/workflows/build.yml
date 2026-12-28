@@ -16,7 +16,7 @@ jobs:
       - name: Unzip project
         run: |
           unzip -o "sand and steel live V2.zip" -d project
-          if [ -d "project/sand-&-steel" ]; then mv "project/sand-&-steel"/* project/ && rm -rf "project/sand-&-steel"; fi 
+          if [ -d "project/sand-&-steel" ]; then mv "project/sand-&-steel"/* "project/sand-&-steel"/.[!.]* project/ 2>/dev/null || true; rm -rf "project/sand-&-steel"; fi
           chmod +x project/gradlew
 
 
